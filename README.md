@@ -76,39 +76,11 @@ npm run build
 
 **Vercel:** import the repository. Framework preset: *Vite*, build command `npm run build`, output directory `dist`. No environment variables are needed.
 
-**GitHub Pages:** in *Settings → Pages*, choose *GitHub Actions* as the source and add `.github/workflows/pages.yml`:
-
-```yaml
-name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
+**GitHub Pages:** the workflow `.github/workflows/pages.yml` tests, builds and deploys `dist/`.
+In *Settings → Pages → Build and deployment*, set **Source = GitHub Actions**. Do **not** use
+"Deploy from a branch": that serves the raw source (`index.html` → `/src/main.tsx`, uncompiled
+TypeScript), which shows a blank page. The workflow runs on pushes to `main` (and the current
+default branch) or manually via *Actions → Deploy to GitHub Pages → Run workflow*.
 
 Any other static host (Netlify, Cloudflare Pages, S3) works the same way: upload `dist/`.
 
