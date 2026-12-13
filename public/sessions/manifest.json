@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "sessions": [
+    {
+      "file": "mock-mgc-trend-day.json",
+      "session_id": "mock-mgc-trend-01",
+      "title": "Mock Session A",
+      "blurb": "Synthetic MGC session · 18:00→11:00 ET · 1,020 one-minute bars"
+    },
+    {
+      "file": "mock-mgc-reversal-day.json",
+      "session_id": "mock-mgc-reversal-01",
+      "title": "Mock Session B",
+      "blurb": "Synthetic MGC session · 18:00→11:00 ET · 1,020 one-minute bars"
+    },
+    {
+      "file": "mock-mgc-chop-day.json",
+      "session_id": "mock-mgc-chop-01",
+      "title": "Mock Session C",
+      "blurb": "Synthetic MGC session · 18:00→11:00 ET · 1,020 one-minute bars"
+    }
+  ]
+}

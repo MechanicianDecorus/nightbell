@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.DS_Store
+# Never commit licensed Databento data (Pass 2 output)
+data/
+*.dbn
+*.dbn.zst
+private-sessions/
